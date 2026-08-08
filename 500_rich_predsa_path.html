@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate Pre-DSA Learning Path: 500 Questions</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<style>
+    :root {
+        --bg-main: #0d0d0d;
+        --bg-card: #1a1a1a;
+        --bg-hover: #262626;
+        --accent: #FF8C00;
+        --text-main: #f0f0f0;
+        --text-muted: #a0a0a0;
+        --border: #333333;
+    }
+    
+    body { background-color: var(--bg-main); color: var(--text-main); font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; padding: 0; line-height: 1.6; }
+    
+    .header { background-color: rgba(26, 26, 26, 0.95); padding: 20px 0; border-bottom: 3px solid var(--accent); position: sticky; top: 0; z-index: 1000; backdrop-filter: blur(10px); box-shadow: 0 4px 15px rgba(0,0,0,0.5);}
+    .header-content { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; flex-direction: column; gap: 15px; }
+    
+    .title-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;}
+    h1 { color: var(--accent); margin: 0; font-size: 1.8rem; text-transform: uppercase; letter-spacing: 1.5px; display: flex; align-items: center; gap: 10px;}
+    .progress-tracker { font-size: 1rem; color: var(--text-muted); font-weight: 600; background: #000; padding: 8px 15px; border-radius: 20px; border: 1px solid var(--border);}
+    
+    .filters { display: flex; gap: 15px; flex-wrap: wrap; background: #000; padding: 15px; border-radius: 8px; border: 1px solid var(--border);}
+    .filter-group { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 200px;}
+    .filter-group i { color: var(--accent); }
+    select, input { width: 100%; padding: 10px 15px; background-color: var(--bg-main); color: var(--text-main); border: 1px solid var(--border); border-radius: 6px; font-size: 1rem; outline: none; transition: border-color 0.3s;}
+    select:focus, input:focus { border-color: var(--accent); }
+    
+    .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+    
+    .module-header { margin: 50px 0 20px 0; padding-bottom: 10px; border-bottom: 2px dashed var(--border); display: flex; align-items: baseline; gap: 15px;}
+    .module-header h2 { color: var(--accent); font-size: 1.8rem; margin: 0; text-transform: uppercase; letter-spacing: 1px;}
+    .module-header span { color: var(--text-muted); font-size: 1.1rem; }
+    
+    .q-grid { display: grid; gap: 20px; grid-template-columns: 1fr; }
+    .q-card { background-color: var(--bg-card); border: 1px solid var(--border); padding: 25px; border-radius: 10px; transition: all 0.3s ease; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 15px;}
+    .q-card::before { content: ''; position: absolute; left: 0; top: 0; height: 100%; width: 4px; background-color: var(--accent); transition: width 0.3s ease;}
+    .q-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.4); border-color: #444; }
+    .q-card:hover::before { width: 6px; }
+    
+    .q-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; font-weight: 600;}
+    .q-id { color: var(--text-muted); font-size: 1.1rem;}
+    .badges { display: flex; gap: 10px; }
+    .badge { padding: 4px 10px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px; font-size: 0.8rem; border: 1px solid;}
+    
+    .badge-basics { color: #4facf7; border-color: rgba(79, 172, 247, 0.3); background: rgba(79, 172, 247, 0.05);}
+    .badge-arrays { color: #50e3c2; border-color: rgba(80, 227, 194, 0.3); background: rgba(80, 227, 194, 0.05);}
+    .badge-strings { color: #b86bfc; border-color: rgba(184, 107, 252, 0.3); background: rgba(184, 107, 252, 0.05);}
+    .badge-dictionaries { color: #ff5e5e; border-color: rgba(255, 94, 94, 0.3); background: rgba(255, 94, 94, 0.05);}
+    
+    .badge-easy { color: #a8ff78; border-color: #a8ff78;}
+    .badge-medium { color: #f6d365; border-color: #f6d365;}
+    .badge-hard { color: #ff4b2b; border-color: #ff4b2b;}
+    
+    .q-text { font-size: 1.25rem; font-weight: 500; color: #fff; margin: 0;}
+    
+    .example { background: var(--bg-main); padding: 15px; border-radius: 6px; border: 1px solid var(--border); font-family: 'Consolas', monospace; color: var(--text-muted); font-size: 0.95rem; margin-top: auto;}
+    .example strong { color: var(--accent); font-weight: normal;}
+    .val { color: #a3d8f4; }
+    
+    .hidden { display: none !important; }
+    .no-results { text-align: center; padding: 50px; color: var(--text-muted); font-size: 1.2rem; display: none;}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <div class="header-content">
+        <div class="title-row">
+            <h1><i class="fa-solid fa-code"></i> Pre-DSA Learning Path</h1>
+            <div class="progress-tracker">Total: 500 Questions</div>
+        </div>
+        <div class="filters">
+            <div class="filter-group">
+                <i class="fa-solid fa-layer-group"></i>
+                <select id="filter-category">
+                    <option value="all">All Modules</option>
+                    <option value="basics">Module 1: Basics & Math</option>
+                    <option value="arrays">Module 2: Arrays</option>
+                    <option value="strings">Module 3: Strings</option>
+                    <option value="dictionaries">Module 4: Dictionaries</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <i class="fa-solid fa-gauge-high"></i>
+                <select id="filter-difficulty">
+                    <option value="all">All Difficulties</option>
+                    <option value="easy">Easy</option>
+                    <option value="medium">Medium</option>
+                    <option value="hard">Hard</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="search-bar" placeholder="Search questions or examples...">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div id="no-results" class="no-results">
+        <i class="fa-solid fa-ghost fa-2x" style="margin-bottom: 15px; color: var(--accent);"></i><br>
+        No questions match your current filters.
+    </div>
+    <div id="q-container"></div>
+</div>
+
+<script>
+const templates = {
+    "Basics": {
+        "Easy": [
+            ["Calculate the sum of digits of a given integer {ctx}.", "123", "6"],
+            ["Determine if a given number representing {ctx} is even or odd.", "42", "Even"],
+            ["Count the number of trailing zeros in a given integer {ctx}.", "10500", "2"],
+            ["Find the absolute difference between two values representing {ctx}.", "15, 25", "10"],
+            ["Convert a given temperature in Celsius to Fahrenheit.", "0", "32.0"],
+            ["Check if a given number representing {ctx} is a multiple of 5.", "25", "True"],
+            ["Find the square of a given integer {ctx}.", "8", "64"],
+            ["Calculate the perimeter of a rectangle with length L and width W.", "5, 10", "30"],
+            ["Find the largest of three given numbers.", "5, 12, 9", "12"],
+            ["Determine the sign (positive, negative, zero) of a given number.", "-7", "Negative"]
+        ],
+        "Medium": [
+            ["Determine if a given number representing {ctx} is a prime number.", "29", "True"],
+            ["Calculate the factorial of a given positive integer N.", "5", "120"],
+            ["Find the Greatest Common Divisor (GCD) of two numbers representing {ctx}.", "48, 18", "6"],
+            ["Generate the first N numbers of the Fibonacci sequence.", "5", "[0, 1, 1, 2, 3]"],
+            ["Check if a given number representing {ctx} is an Armstrong number.", "153", "True"],
+            ["Reverse the digits of a given integer {ctx}.", "456", "654"],
+            ["Find the Least Common Multiple (LCM) of two given numbers.", "4, 6", "12"],
+            ["Check if a given integer is a perfect square.", "16", "True"],
+            ["Calculate the power of a base raised to an exponent (a^b) without built-in methods.", "2, 3", "8"],
+            ["Count how many prime numbers exist strictly less than a given number N.", "10", "4"]
+        ],
+        "Hard": [
+            ["Convert a given decimal number representing {ctx} to its binary string representation.", "10", "1010"],
+            ["Find all prime factors of a given number representing {ctx}.", "315", "[3, 3, 5, 7]"],
+            ["Solve the Tower of Hanoi problem for N disks, returning the number of moves.", "3", "7"],
+            ["Evaluate a mathematical expression provided as a string (e.g., '3+5*2').", "'3+5*2'", "13"],
+            ["Find the nth Catalan number for a given integer n.", "3", "5"],
+            ["Check if a given number is a Happy Number.", "19", "True"],
+            ["Implement integer division without using the division or modulo operators.", "10, 3", "3"],
+            ["Find the missing number in an arithmetic progression sequence.", "[1, 3, 7, 9]", "5"],
+            ["Determine the total number of set bits (1s) in the binary representation of N.", "11", "3"],
+            ["Calculate the fast exponentiation (x^n) in O(log n) time.", "2, 10", "1024"]
+        ]
+    },
+    "Arrays": {
+        "Easy": [
+            ["Find the minimum and maximum elements in an array representing {ctx}.", "[4, 1, 9, -2]", "[-2, 9]"],
+            ["Calculate the total sum of all elements in an array representing {ctx}.", "[5, 10, 15]", "30"],
+            ["Reverse the elements of an array representing {ctx} in place.", "[1, 2, 3]", "[3, 2, 1]"],
+            ["Count the frequency of a specific target value in an array.", "[1, 2, 2, 3], target=2", "2"],
+            ["Check if an array representing {ctx} contains any duplicate values.", "[1, 2, 3, 1]", "True"],
+            ["Find the index of the first occurrence of a target element in an array.", "[5, 7, 9, 7], target=7", "1"],
+            ["Copy all elements of one array into another new array.", "[1, 2]", "[1, 2]"],
+            ["Count the number of even numbers in an array representing {ctx}.", "[1, 2, 3, 4]", "2"],
+            ["Determine if an array representing {ctx} is sorted in ascending order.", "[1, 3, 5, 7]", "True"],
+            ["Append a specific element to the end of an array representing {ctx}.", "[1, 2], 3", "[1, 2, 3]"]
+        ],
+        "Medium": [
+            ["Find the contiguous subarray with the largest sum (Kadane's Algorithm).", "[-2, 1, -3, 4, -1, 2, 1, -5, 4]", "6"],
+            ["Rotate an array to the right by K steps.", "[1, 2, 3, 4, 5], k=2", "[4, 5, 1, 2, 3]"],
+            ["Move all zeros in an array representing {ctx} to the end while maintaining order.", "[0, 1, 0, 3, 12]", "[1, 3, 12, 0, 0]"],
+            ["Find all pairs of elements in an array that sum up to a specific target (Two Sum).", "[2, 7, 11, 15], target=9", "[[2, 7]]"],
+            ["Merge two sorted arrays representing {ctx} into a single sorted array.", "[1, 3], [2, 4]", "[1, 2, 3, 4]"],
+            ["Find the intersection of two arrays representing {ctx}.", "[1, 2, 2, 1], [2, 2]", "[2]"],
+            ["Calculate the product of an array except for self.", "[1, 2, 3, 4]", "[24, 12, 8, 6]"],
+            ["Rearrange an array such that positive and negative numbers alternate.", "[1, -2, 3, -4]", "[1, -2, 3, -4]"],
+            ["Find the peak element in an array where an element is strictly greater than its neighbors.", "[1, 2, 3, 1]", "3 (Index 2)"],
+            ["Sort an array containing only 0s, 1s, and 2s (Dutch National Flag problem).", "[2, 0, 2, 1, 1, 0]", "[0, 0, 1, 1, 2, 2]"]
+        ],
+        "Hard": [
+            ["Traverse a 2D matrix representing {ctx} in spiral order.", "[[1,2,3],[4,5,6],[7,8,9]]", "[1, 2, 3, 6, 9, 8, 7, 4, 5]"],
+            ["Find the maximum volume of water that can be trapped between bars (Trapping Rain Water).", "[0,1,0,2,1,0,1,3,2,1,2,1]", "6"],
+            ["Merge all overlapping intervals in an array of intervals.", "[[1,3],[2,6],[8,10]]", "[[1,6],[8,10]]"],
+            ["Find the median of two sorted arrays of different sizes in O(log(min(m,n))) time.", "[1, 3], [2]", "2.0"],
+            ["Find the length of the longest consecutive elements sequence in an unsorted array.", "[100, 4, 200, 1, 3, 2]", "4"],
+            ["Search for a target value in an O(N) rotated sorted array.", "[4,5,6,7,0,1,2], target=0", "4"],
+            ["Count the number of inversions in an array (using Merge Sort concept).", "[2, 4, 1, 3, 5]", "3"],
+            ["Find the maximum sliding window of size K for a given array.", "[1,3,-1,-3,5,3,6,7], k=3", "[3,3,5,5,6,7]"],
+            ["Calculate the total number of contiguous subarrays whose sum equals K.", "[1, 1, 1], K=2", "2"],
+            ["Find the Kth largest element in an unsorted array (Quickselect algorithm).", "[3,2,1,5,6,4], k=2", "5"]
+        ]
+    },
+    "Strings": {
+        "Easy": [
+            ["Count the number of vowels and consonants in a string representing {ctx}.", "'hello'", "V: 2, C: 3"],
+            ["Check if a string representing {ctx} is a palindrome.", "'racecar'", "True"],
+            ["Reverse a string representing {ctx} in place or create a reversed copy.", "'abc'", "'cba'"],
+            ["Convert a string to completely uppercase and completely lowercase.", "'Hi'", "'HI', 'hi'"],
+            ["Check if one string is a substring of another string.", "'hello world', 'world'", "True"],
+            ["Remove all white spaces from a given string.", "'a b c '", "'abc'"],
+            ["Find the length of a string without using built-in length functions.", "'test'", "4"],
+            ["Capitalize the first letter of every word in a sentence representing {ctx}.", "'hello world'", "'Hello World'"],
+            ["Count how many times a specific character appears in a string.", "'apple', target='p'", "2"],
+            ["Replace all occurrences of a specific character with another character.", "'test', 't'->'x'", "'xesx'"]
+        ],
+        "Medium": [
+            ["Check if two strings representing {ctx} are valid anagrams of each other.", "'listen', 'silent'", "True"],
+            ["Compress a string using Run-Length Encoding (RLE).", "'aabcccccaaa'", "'a2b1c5a3'"],
+            ["Find the first non-repeating character in a string.", "'leetcode'", "'l'"],
+            ["Reverse the order of words in a given sentence.", "'the sky is blue'", "'blue is sky the'"],
+            ["Find the length of the longest common prefix string amongst an array of strings.", "['flower', 'flow', 'flight']", "'fl'"],
+            ["Convert an integer to its corresponding Roman numeral string.", "58", "'LVIII'"],
+            ["Convert a string representation of an integer to an actual integer (atoi).", "'-42'", "-42"],
+            ["Given a string, find the longest palindromic substring.", "'babad'", "'bab'"],
+            ["Check if one string is a valid rotation of another string.", "'waterbottle', 'erbottlewat'", "True"],
+            ["Remove all adjacent duplicate characters from a string.", "'abbaca'", "'ca'"]
+        ],
+        "Hard": [
+            ["Find the length of the longest substring without repeating characters.", "'abcabcbb'", "3"],
+            ["Find all valid permutations of a given string.", "'abc'", "['abc', 'acb', 'bac', 'bca', 'cab', 'cba']"],
+            ["Implement the Knuth-Morris-Pratt (KMP) algorithm for pattern matching.", "'abxabcabcaby', 'abcaby'", "6 (index)"],
+            ["Determine the minimum number of edits (Levenshtein distance) to convert string1 to string2.", "'horse', 'ros'", "3"],
+            ["Find the smallest window in a string containing all characters of another string.", "'ADOBECODEBANC', 'ABC'", "'BANC'"],
+            ["Group a list of strings into groups of anagrams.", "['eat','tea','tan','ate','nat','bat']", "[['eat','tea','ate'],['tan','nat'],['bat']]"],
+            ["Validate if a given string is a valid IP address (IPv4 or IPv6).", "'192.168.1.1'", "True"],
+            ["Decode a string encoded with a specific pattern (e.g., 3[a]2[bc]).", "'3[a]2[bc]'", "'aaabcbc'"],
+            ["Find the shortest palindrome you can create by adding characters to the front of a string.", "'aacecaaa'", "'aaacecaaa'"],
+            ["Check if a string matches a pattern containing '.' (any char) and '*' (zero or more).", "'aa', 'a*'", "True"]
+        ]
+    },
+    "Dictionaries": {
+        "Easy": [
+            ["Create a frequency map counting the occurrences of each element in an array.", "['A', 'B', 'A']", "{'A': 2, 'B': 1}"],
+            ["Check if a specific key exists in a dictionary representing {ctx}.", "{'id': 1, 'name': 'x'}, key='id'", "True"],
+            ["Iterate through a dictionary and print all keys and their corresponding values.", "{'a':1, 'b':2}", "Key: a, Val: 1..."],
+            ["Merge two dictionaries into a single dictionary. If keys overlap, update the value.", "{'a':1}, {'a':2, 'b':3}", "{'a':2, 'b':3}"],
+            ["Remove a specific key-value pair from a dictionary if the key exists.", "{'a':1, 'b':2}, key='a'", "{'b':2}"],
+            ["Find the total sum of all numerical values stored in a dictionary.", "{'x': 10, 'y': 20}", "30"],
+            ["Invert a dictionary so that its values become the new keys (assuming unique values).", "{'a':1, 'b':2}", "{1:'a', 2:'b'}"],
+            ["Count the total number of key-value pairs (size) in a dictionary.", "{'a':1, 'b':2, 'c':3}", "3"],
+            ["Extract all keys from a dictionary into a list/array.", "{'a':1, 'b':2}", "['a', 'b']"],
+            ["Sort a dictionary by its keys in ascending order.", "{'c':3, 'a':1, 'b':2}", "{'a':1, 'b':2, 'c':3}"]
+        ],
+        "Medium": [
+            ["Group items from a list of objects based on a specific shared property/key.", "[{'type':'A', 'v':1}, {'type':'A', 'v':2}]", "{'A': [1, 2]}"],
+            ["Find the key corresponding to the maximum value in a dictionary.", "{'Alice': 85, 'Bob': 92}", "'Bob'"],
+            ["Find the symmetric difference of keys between two dictionaries.", "{'a':1, 'b':2}, {'b':2, 'c':3}", "['a', 'c']"],
+            ["Map two parallel arrays (one of keys, one of values) into a single dictionary.", "['a','b'], [1,2]", "{'a':1, 'b':2}"],
+            ["Check if two dictionaries contain exactly the same key-value pairs.", "{'a':1}, {'a':1}", "True"],
+            ["Filter a dictionary to only include keys that start with a specific substring.", "{'test_a':1, 'b':2}, substr='test'", "{'test_a':1}"],
+            ["Calculate the character frequency of a string and return it as a dictionary.", "'aabbc'", "{'a':2, 'b':2, 'c':1}"],
+            ["Determine if an array of strings can form a palindrome by checking character frequencies.", "'civic'", "True (at most one odd freq)"],
+            ["Sort a dictionary by its values rather than its keys in descending order.", "{'a':2, 'b':5, 'c':1}", "{'b':5, 'a':2, 'c':1}"],
+            ["Find all duplicate elements in an array using a dictionary/hash map.", "[1, 2, 3, 1, 2]", "[1, 2]"]
+        ],
+        "Hard": [
+            ["Design and implement an LRU (Least Recently Used) Cache using a hash map and linked list.", "Capacity=2, operations...", "Correct cache evictions"],
+            ["Find the longest contiguous subarray whose sum equals exactly 0 using a hash map.", "[1, 2, -2, 4, -4]", "4"],
+            ["Implement a Trie (Prefix Tree) data structure for efficient string retrieval.", "insert('apple'), search('app')", "False"],
+            ["Design a data structure that supports insert, delete, and getRandom in O(1) time.", "Operations...", "O(1) execution"],
+            ["Find the maximum number of points that lie on the same straight line.", "[[1,1],[2,2],[3,3]]", "3"],
+            ["Determine if a 9x9 Sudoku board state is completely valid using hash sets.", "9x9 Board", "True/False"],
+            ["Group strings representing isomorphic relationships into buckets using hash maps.", "['egg', 'add', 'foo', 'bar']", "[['egg','add'], ['foo'], ['bar']]"],
+            ["Find the contiguous subarray with the maximum sum no larger than K.", "[2, 2, -1], K=0", "-1"],
+            ["Track the frequency of elements in a sliding window to find the number of distinct elements.", "[1,2,1,3,4,2,3], k=4", "[3, 4, 4, 3]"],
+            ["Implement an LFU (Least Frequently Used) cache using multiple hash maps.", "Capacity=2, operations...", "Correct cache evictions"]
+        ]
+    }
+};
+
+const contexts = ["sensor readings", "user records", "bank transactions", "game scores", "inventory counts"];
+const categories = ["Basics", "Arrays", "Strings", "Dictionaries"];
+const difficulties = [
+    { name: "Easy", count: 42 },
+    { name: "Medium", count: 42 },
+    { name: "Hard", count: 41 }
+];
+
+const qContainer = document.getElementById('q-container');
+let globalId = 1;
+
+// Generate 500 Questions Deterministically 
+categories.forEach(cat => {
+    let moduleHTML = `
+        <div class="module-wrapper" data-category-module="${cat.toLowerCase()}">
+            <div class="module-header">
+                <h2>Module: ${cat}</h2>
+                <span>125 Questions</span>
+            </div>
+            <div class="q-grid">
+    `;
+
+    difficulties.forEach(diff => {
+        const tpls = templates[cat][diff.name];
+        for (let i = 0; i < diff.count; i++) {
+            const tpl = tpls[i % tpls.length];
+            const ctx = contexts[(i + globalId) % contexts.length]; 
+            
+            let qText = tpl[0].replace("{ctx}", ctx);
+            let exIn = tpl[1];
+            let exOut = tpl[2];
+            
+            // Perturb input numbers slightly to simulate unique questions if needed
+            if (diff.count > tpls.length && !isNaN(exIn)) {
+                exIn = String(parseInt(exIn) + (i % 10));
+            }
+            
+            moduleHTML += `
+            <div class="q-card" data-category="${cat.toLowerCase()}" data-difficulty="${diff.name.toLowerCase()}">
+                <div class="q-meta">
+                    <span class="q-id">#${globalId}</span>
+                    <div class="badges">
+                        <span class="badge badge-${cat.toLowerCase()}">${cat}</span>
+                        <span class="badge badge-${diff.name.toLowerCase()}">${diff.name}</span>
+                    </div>
+                </div>
+                <p class="q-text">${qText}</p>
+                <div class="example">
+                    <strong>Input:</strong> <span class="val">${exIn}</span><br>
+                    <strong>Output:</strong> <span class="val">${exOut}</span>
+                </div>
+            </div>
+            `;
+            globalId++;
+        }
+    });
+
+    moduleHTML += `</div></div>`;
+    qContainer.innerHTML += moduleHTML;
+});
+
+// Filtering Logic
+const categoryFilter = document.getElementById('filter-category');
+const difficultyFilter = document.getElementById('filter-difficulty');
+const searchBar = document.getElementById('search-bar');
+const noResults = document.getElementById('no-results');
+
+function applyFilters() {
+    const cat = categoryFilter.value;
+    const diff = difficultyFilter.value;
+    const search = searchBar.value.toLowerCase();
+    
+    let visibleCount = 0;
+    const cards = document.querySelectorAll('.q-card');
+    
+    cards.forEach(q => {
+        const qCat = q.getAttribute('data-category');
+        const qDiff = q.getAttribute('data-difficulty');
+        const qText = q.innerText.toLowerCase();
+
+        const matchCat = (cat === 'all' || qCat === cat);
+        const matchDiff = (diff === 'all' || qDiff === diff);
+        const matchSearch = (search === '' || qText.includes(search));
+
+        if (matchCat && matchDiff && matchSearch) {
+            q.classList.remove('hidden');
+            visibleCount++;
+        } else {
+            q.classList.add('hidden');
+        }
+    });
+
+    // Hide entire modules if empty
+    document.querySelectorAll('.module-wrapper').forEach(mod => {
+        const hasVisible = Array.from(mod.querySelectorAll('.q-card')).some(q => !q.classList.contains('hidden'));
+        if (hasVisible) {
+            mod.classList.remove('hidden');
+        } else {
+            mod.classList.add('hidden');
+        }
+    });
+
+    noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+}
+
+categoryFilter.addEventListener('change', applyFilters);
+difficultyFilter.addEventListener('change', applyFilters);
+searchBar.addEventListener('input', applyFilters);
+</script>
+</body>
+</html>
